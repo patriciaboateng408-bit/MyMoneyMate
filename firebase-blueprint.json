@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Expense": {
+      "title": "Expense",
+      "description": "A financial transaction record",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number", "description": "The transaction amount" },
+        "categoryId": { "type": "string", "description": "The category ID (food, transport, etc)" },
+        "note": { "type": "string", "description": "User description of the expense" },
+        "date": { "type": "string", "format": "date-time", "description": "ISO timestamp of the transaction" },
+        "userId": { "type": "string", "description": "The owner's UID from Firebase Auth" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "System server timestamp" }
+      },
+      "required": ["amount", "categoryId", "userId", "date"]
+    }
+  },
+  "firestore": {
+    "expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Global collection of user expenses"
+    }
+  }
+}
